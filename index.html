@@ -319,36 +319,36 @@
             <form id="catering-form" class="nb-box-lg p-6 sm:p-8 space-y-4">
               <h3 class="font-title text-2xl text-[#231F20]">REQUEST A DATE</h3>
               <p class="text-xs sm:text-sm text-[#231F20]/75">
-                Ready for GitHub Pages: submit to generate a formatted email draft or swap the form action to your Formspree endpoint.
+                Tell us your date, guest count, and location. Your request goes straight to our catering inbox.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-name" class="block text-xs font-extrabold uppercase mb-1">Your Name</label>
-                  <input id="cat-name" type="text" required placeholder="Alex Rivera" class="nb-input" />
+                  <input id="cat-name" name="name" type="text" required placeholder="Alex Rivera" class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-email" class="block text-xs font-extrabold uppercase mb-1">Email Address</label>
-                  <input id="cat-email" type="email" required placeholder="you@example.com" class="nb-input" />
+                  <input id="cat-email" name="email" type="email" required placeholder="you@example.com" class="nb-input" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-date" class="block text-xs font-extrabold uppercase mb-1">Event Date</label>
-                  <input id="cat-date" type="date" required class="nb-input" />
+                  <input id="cat-date" name="event_date" type="date" required class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-location" class="block text-xs font-extrabold uppercase mb-1">Location / City</label>
-                  <input id="cat-location" type="text" required placeholder="Watertown, NY" class="nb-input" />
+                  <input id="cat-location" name="location" type="text" required placeholder="Watertown, NY" class="nb-input" />
                 </div>
               </div>
               <div>
                 <label for="cat-notes" class="block text-xs font-extrabold uppercase mb-1">Menu Requests or Notes</label>
-                <textarea id="cat-notes" rows="3" placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
+                <textarea id="cat-notes" name="notes" rows="3" placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
               </div>
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button type="submit" class="nb-btn nb-btn-red px-6 py-3 text-sm">
+                <button id="btn-submit-catering" type="submit" class="nb-btn nb-btn-red px-6 py-3 text-sm">
                   <i data-lucide="send" class="w-4 h-4"></i>
-                  <span>Prepare Catering Request</span>
+                  <span>Send Catering Request</span>
                 </button>
                 <button id="btn-copy-inquiry" type="button" class="nb-btn nb-btn-cream px-4 py-3 text-sm">
                   <i data-lucide="copy" class="w-4 h-4"></i>
@@ -453,6 +453,9 @@
 
   <script>
     (function () {
+      // PASTE YOUR FORMSPREE URL BELOW (example: 'https://formspree.io/f/abcd1234')
+      const FORMSPREE_ENDPOINT = 'https://formspree.io/f/PASTE_YOUR_ID_HERE';
+
       const MENU_ITEMS = [
         { id: 'm1', category: 'musubi', tag: 'Signature', name: 'Classic Spam Musubi', price: 4.50, desc: 'Seared Spam glazed in scratch sweet shoyu over warm seasoned rice, wrapped in crisp nori.' },
         { id: 'm2', category: 'musubi', tag: 'Loaded', name: 'Spam & Egg Musubi', price: 5.50, desc: 'Our classic glazed Spam stacked with a fluffy folded egg layer and furikake.' },
@@ -686,16 +689,59 @@
         });
       });
 
-      document.getElementById('catering-form').addEventListener('submit', (e) => {
+      document.getElementById('catering-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const summary = buildInquiryText();
+        const form = e.target;
+        const submitBtn = document.getElementById('btn-submit-catering');
         const result = document.getElementById('catering-result');
+        const summary = buildInquiryText();
         const mailtoHref = 'mailto:nekinegrindz.admin@gmail.com?subject=' + encodeURIComponent('NEKine Grindz Catering Inquiry') + '&body=' + encodeURIComponent(summary);
-        result.innerHTML = `
-          <p>Inquiry ready! Review your details or open your email app to send:</p>
-          <a href="${mailtoHref}" class="nb-btn nb-btn-red px-4 py-2 text-xs">Open in Email App</a>`;
-        result.classList.remove('hidden');
-        showToast('Catering request prepared');
+
+        if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('PASTE_YOUR_ID_HERE')) {
+          result.innerHTML = `
+            <p>Formspree endpoint not connected yet. Send directly via your email app:</p>
+            <a href="${mailtoHref}" class="nb-btn nb-btn-red px-4 py-2 text-xs">Open in Email App</a>`;
+          result.classList.remove('hidden');
+          showToast('Catering request prepared');
+          return;
+        }
+
+        const guests = document.getElementById('guest-slider').value;
+        const tier = TIER_RATES[activeTier];
+        const est = '$' + (Number(guests) * tier.rate).toLocaleString();
+        const formData = new FormData(form);
+        formData.append('guest_count', guests + ' Guests');
+        formData.append('catering_package', tier.name);
+        formData.append('estimated_total', est);
+        formData.append('_subject', 'New NEKine Grindz Catering Request - ' + (document.getElementById('cat-name').value.trim() || 'Website'));
+
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Sending...';
+
+        try {
+          const resp = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (resp.ok) {
+            result.innerHTML = '<p>Mahalo! Your catering request has been sent to NEKine Grindz. We will get back to you within one business day.</p>';
+            result.classList.remove('hidden');
+            form.reset();
+            showToast('Catering request sent');
+          } else {
+            throw new Error('Formspree rejected request');
+          }
+        } catch (err) {
+          result.innerHTML = `
+            <p>Could not submit automatically right now. Tap below to send directly by email:</p>
+            <a href="${mailtoHref}" class="nb-btn nb-btn-red px-4 py-2 text-xs">Send via Email App</a>`;
+          result.classList.remove('hidden');
+          showToast('Use email fallback button');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Send Catering Request';
+        }
       });
 
       document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
