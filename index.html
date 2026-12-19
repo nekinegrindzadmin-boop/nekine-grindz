@@ -419,6 +419,7 @@
         <a href="#schedule" class="hover:text-[#DD6F3E]">Schedule</a>
         <a href="#catering" class="hover:text-[#DD6F3E]">Catering</a>
         <a href="#merch" class="hover:text-[#DD6F3E]">Stickers</a>
+        <a href="mailto:nekinegrindz.admin@gmail.com" class="hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>
       </div>
       <p class="text-xs font-bold text-[#231F20]/70">
         Copyright 2026-2027 NEKine Grindz
@@ -689,7 +690,7 @@
         e.preventDefault();
         const summary = buildInquiryText();
         const result = document.getElementById('catering-result');
-        const mailtoHref = 'mailto:nekinegrindz@example.com?subject=' + encodeURIComponent('NEKine Grindz Catering Inquiry') + '&body=' + encodeURIComponent(summary);
+        const mailtoHref = 'mailto:nekinegrindz.admin@gmail.com?subject=' + encodeURIComponent('NEKine Grindz Catering Inquiry') + '&body=' + encodeURIComponent(summary);
         result.innerHTML = `
           <p>Inquiry ready! Review your details or open your email app to send:</p>
           <a href="${mailtoHref}" class="nb-btn nb-btn-red px-4 py-2 text-xs">Open in Email App</a>`;
