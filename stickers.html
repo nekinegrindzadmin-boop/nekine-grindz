@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stickers &amp; Merch | NEKine Grindz - Watertown, NY</title>
+  <meta name="description" content="Preview original NEKine Grindz weatherproof kiss-cut vinyl stickers and merch drops coming soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-[#231F20] text-[#FEF2D8] text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+    WATERTOWN, NY TO KONA, HI - SCRATCH-MADE MOBILE HAWAIIAN GRINDZ - LAUNCHING 2027
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F8F3E3] border-b-2 border-[#231F20]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-baseline gap-2 shrink-0">
+        <span class="font-title text-2xl sm:text-3xl text-[#231F20] tracking-tight">NEKine Grindz</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-bold" aria-label="Primary">
+        <a href="index.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Home</a>
+        <a href="menu.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Menu</a>
+        <a href="schedule.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Trailer Stops</a>
+        <a href="catering.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Catering</a>
+        <a href="stickers.html" aria-current="page" class="nav-link-active whitespace-nowrap transition-colors">Stickers</a>
+        <a href="story.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Our Story</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Online ordering coming soon">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+          <span class="sm:hidden">Coming Soon</span>
+          <span class="hidden sm:inline">Order Coming Soon</span>
+        </button>
+        <button type="button" disabled aria-disabled="true" class="hidden xl:inline-flex nb-btn nb-btn-soon whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm" title="Trailer booking coming soon">
+          <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
+          <span>Booking Coming Soon</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden nb-btn nb-btn-cream p-2 shrink-0" aria-label="Toggle navigation">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t-2 border-[#231F20] bg-[#FEF2D8] px-4 py-3 space-y-2 text-sm font-bold">
+      <a href="index.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Home</a>
+      <a href="menu.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Menu</a>
+      <a href="schedule.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Trailer Stops</a>
+      <a href="catering.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Catering</a>
+      <a href="stickers.html" aria-current="page" class="mobile-link mobile-link-active block py-1.5 border-b border-[#231F20]/20">Stickers</a>
+      <a href="story.html" class="mobile-link block py-1.5">Our Story</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Sticker Packs & Merch Section -->
+    <section class="py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="nb-box-lg p-3 bg-[#FEF2D8]">
+              <img
+                src="assets/merch-art.jpg"
+                alt="Watertown to Kona retro surf-skate pine trees and ocean wave artwork"
+                class="w-full h-auto block border-2 border-[#231F20]"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <span class="nb-tag bg-[#E6C556] text-[#231F20]">Kiss-Cut Vinyl Drops</span>
+            <h1 class="font-title text-4xl sm:text-5xl text-[#231F20]">STICKER PACKS &amp; MERCH</h1>
+            <p class="text-sm sm:text-base text-[#231F20]/85">
+              Original NEKine Grindz die-cut stickers made from weatherproof vinyl for coolers, water bottles, and bumpers. Online sticker drops are coming soon.
+            </p>
+            <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-[#231F20] bg-[#F8F3E3] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-title text-3xl text-[#231F20]">NEKine Grindz</div>
+        <p class="text-xs sm:text-sm font-semibold text-[#231F20]/75 mt-1">
+          Mobile Hawaiian Food Trailer - Watertown, NY Area
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-sm font-bold">
+        <a href="index.html" class="hover:text-[#DD6F3E]">Home</a>
+        <a href="menu.html" class="hover:text-[#DD6F3E]">Menu</a>
+        <a href="schedule.html" class="hover:text-[#DD6F3E]">Trailer Stops</a>
+        <a href="catering.html" class="hover:text-[#DD6F3E]">Catering</a>
+        <a href="stickers.html" class="hover:text-[#DD6F3E]">Stickers</a>
+        <a href="story.html" class="hover:text-[#DD6F3E]">Our Story</a>
+        <a href="mailto:nekinegrindz.admin@gmail.com" class="hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>
+      </div>
+      <p class="text-xs font-bold text-[#231F20]/70">
+        Copyright 2026-2027 NEKine Grindz
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

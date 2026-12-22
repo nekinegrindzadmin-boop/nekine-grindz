@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | NEKine Grindz - Watertown, NY</title>
+  <meta name="description" content="Explore the NEKine Grindz mobile Hawaiian food trailer menu — scratch-made Spam musubi, island plate lunches, mac salad, and drinks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-[#231F20] text-[#FEF2D8] text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+    WATERTOWN, NY TO KONA, HI - SCRATCH-MADE MOBILE HAWAIIAN GRINDZ - LAUNCHING 2027
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F8F3E3] border-b-2 border-[#231F20]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-baseline gap-2 shrink-0">
+        <span class="font-title text-2xl sm:text-3xl text-[#231F20] tracking-tight">NEKine Grindz</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-bold" aria-label="Primary">
+        <a href="index.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Home</a>
+        <a href="menu.html" aria-current="page" class="nav-link-active whitespace-nowrap transition-colors">Menu</a>
+        <a href="schedule.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Trailer Stops</a>
+        <a href="catering.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Catering</a>
+        <a href="stickers.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Stickers</a>
+        <a href="story.html" class="hover:text-[#DD6F3E] whitespace-nowrap transition-colors">Our Story</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Online ordering coming soon">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+          <span class="sm:hidden">Coming Soon</span>
+          <span class="hidden sm:inline">Order Coming Soon</span>
+        </button>
+        <button type="button" disabled aria-disabled="true" class="hidden xl:inline-flex nb-btn nb-btn-soon whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm" title="Trailer booking coming soon">
+          <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
+          <span>Booking Coming Soon</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden nb-btn nb-btn-cream p-2 shrink-0" aria-label="Toggle navigation">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t-2 border-[#231F20] bg-[#FEF2D8] px-4 py-3 space-y-2 text-sm font-bold">
+      <a href="index.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Home</a>
+      <a href="menu.html" aria-current="page" class="mobile-link mobile-link-active block py-1.5 border-b border-[#231F20]/20">Menu</a>
+      <a href="schedule.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Trailer Stops</a>
+      <a href="catering.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Catering</a>
+      <a href="stickers.html" class="mobile-link block py-1.5 border-b border-[#231F20]/20">Stickers</a>
+      <a href="story.html" class="mobile-link block py-1.5">Our Story</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Menu Section -->
+    <section class="py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-8">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="nb-tag bg-[#DD6F3E] text-[#FEF2D8]">The Lineup</span>
+            <h1 class="font-title text-4xl sm:text-5xl text-[#231F20]">TRAILER MENU</h1>
+            <p class="text-sm sm:text-base text-[#231F20]/85 max-w-xl">
+              Preview our scratch-made musubi, island plate lunches, and sides. Online ordering is coming soon as we get ready for our 2027 launch.
+            </p>
+            <div id="menu-filters" class="flex flex-wrap gap-2 pt-2">
+              <button type="button" data-cat="all" class="menu-filter nb-btn nb-btn-cream nb-filter-active px-4 py-2 text-xs sm:text-sm">All Grindz</button>
+              <button type="button" data-cat="musubi" class="menu-filter nb-btn nb-btn-cream px-4 py-2 text-xs sm:text-sm">Musubi</button>
+              <button type="button" data-cat="plates" class="menu-filter nb-btn nb-btn-cream px-4 py-2 text-xs sm:text-sm">Plate Lunches</button>
+              <button type="button" data-cat="sides" class="menu-filter nb-btn nb-btn-cream px-4 py-2 text-xs sm:text-sm">Sides &amp; Drinks</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="nb-box p-2.5 bg-[#FEF2D8]">
+              <img
+                src="assets/menu-spread.jpg"
+                alt="Glazed Spam musubi and Hawaiian plate lunch with rice and mac salad"
+                class="w-full h-auto block border-2 border-[#231F20]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-[#231F20] bg-[#F8F3E3] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-title text-3xl text-[#231F20]">NEKine Grindz</div>
+        <p class="text-xs sm:text-sm font-semibold text-[#231F20]/75 mt-1">
+          Mobile Hawaiian Food Trailer - Watertown, NY Area
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-sm font-bold">
+        <a href="index.html" class="hover:text-[#DD6F3E]">Home</a>
+        <a href="menu.html" class="hover:text-[#DD6F3E]">Menu</a>
+        <a href="schedule.html" class="hover:text-[#DD6F3E]">Trailer Stops</a>
+        <a href="catering.html" class="hover:text-[#DD6F3E]">Catering</a>
+        <a href="stickers.html" class="hover:text-[#DD6F3E]">Stickers</a>
+        <a href="story.html" class="hover:text-[#DD6F3E]">Our Story</a>
+        <a href="mailto:nekinegrindz.admin@gmail.com" class="hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>
+      </div>
+      <p class="text-xs font-bold text-[#231F20]/70">
+        Copyright 2026-2027 NEKine Grindz
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
