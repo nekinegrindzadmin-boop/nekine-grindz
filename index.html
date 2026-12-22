@@ -81,6 +81,18 @@
       background-color: var(--logo-cream);
       color: var(--brand-black);
     }
+    .nb-btn-soon {
+      background-color: #E7DFC8;
+      color: rgba(35, 31, 32, 0.72);
+      border: 2px dashed var(--brand-black);
+      box-shadow: 2px 2px 0px rgba(35, 31, 32, 0.45);
+      cursor: not-allowed;
+    }
+    .nb-btn-soon:hover,
+    .nb-btn-soon:active {
+      transform: none;
+      box-shadow: 2px 2px 0px rgba(35, 31, 32, 0.45);
+    }
     .nb-tag {
       display: inline-block;
       border: 2px solid var(--brand-black);
@@ -104,6 +116,12 @@
       background-color: #ffffff;
       box-shadow: 3px 3px 0px var(--brand-black);
     }
+    .nb-input:disabled {
+      background-color: #EDE6D3;
+      color: rgba(35, 31, 32, 0.55);
+      border-style: dashed;
+      cursor: not-allowed;
+    }
     .nb-filter-active {
       background-color: var(--brand-black);
       color: var(--logo-cream);
@@ -119,7 +137,7 @@
 
   <!-- Sticky Navigation (Solo Mark Protocol: Logo sits directly on #F8F3E3 with no box) -->
   <header class="sticky top-0 z-40 bg-[#F8F3E3] border-b-2 border-[#231F20]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#top" class="flex items-baseline gap-2 shrink-0">
         <span class="font-title text-2xl sm:text-3xl text-[#231F20] tracking-tight">NEKine Grindz</span>
       </a>
@@ -132,15 +150,17 @@
         <a href="#story" class="hover:text-[#DD6F3E] transition-colors">Our Story</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="btn-open-bag" type="button" class="nb-btn nb-btn-yellow px-3 py-1.5 text-xs sm:text-sm">
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          <span>Tray (<span id="bag-count">0</span>)</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Online ordering coming soon">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+          <span class="sm:hidden">Coming Soon</span>
+          <span class="hidden sm:inline">Order Coming Soon</span>
         </button>
-        <a href="#catering" class="hidden sm:inline-flex nb-btn nb-btn-red px-4 py-1.5 text-xs sm:text-sm">
-          Book Trailer
-        </a>
-        <button id="btn-mobile-menu" type="button" class="md:hidden nb-btn nb-btn-cream p-2" aria-label="Toggle navigation">
+        <button type="button" disabled aria-disabled="true" class="hidden lg:inline-flex nb-btn nb-btn-soon whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm" title="Trailer booking coming soon">
+          <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
+          <span>Booking Coming Soon</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" class="md:hidden nb-btn nb-btn-cream p-2 shrink-0" aria-label="Toggle navigation">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
@@ -226,7 +246,7 @@
             <span class="nb-tag bg-[#DD6F3E] text-[#FEF2D8]">The Lineup</span>
             <h2 class="font-title text-3xl sm:text-5xl text-[#231F20]">TRAILER MENU</h2>
             <p class="text-sm sm:text-base text-[#231F20]/85 max-w-xl">
-              Tap items to build a sample order tray and see your total before you hit the window. Menu items and prices can be edited directly in the HTML file anytime.
+              Preview our scratch-made musubi, island plate lunches, and sides. Online ordering is coming soon as we get ready for our 2027 launch.
             </p>
             <div id="menu-filters" class="flex flex-wrap gap-2 pt-2">
               <button type="button" data-cat="all" class="menu-filter nb-btn nb-btn-cream nb-filter-active px-4 py-2 text-xs sm:text-sm">All Grindz</button>
@@ -257,7 +277,7 @@
           <div class="space-y-2">
             <span class="nb-tag bg-[#E6C556] text-[#231F20]">Where to Find Us</span>
             <h2 class="font-title text-3xl sm:text-5xl text-[#231F20]">TRAILER SCHEDULE</h2>
-            <p class="text-sm sm:text-base text-[#231F20]/80">Sample Watertown area rotation - update these stops right in the code each week.</p>
+            <p class="text-sm sm:text-base text-[#231F20]/80">Planned Watertown area rotation - official weekly stops will be announced for our 2027 launch.</p>
           </div>
           <div class="flex gap-2">
             <button type="button" data-sched="all" class="sched-filter nb-btn nb-btn-cream nb-filter-active px-3.5 py-2 text-xs">All Stops</button>
@@ -278,7 +298,7 @@
             <span class="nb-tag bg-[#DD6F3E] text-[#FEF2D8]">Private Events</span>
             <h2 class="font-title text-3xl sm:text-5xl text-[#231F20]">CATERING &amp; TRAILER BOOKING</h2>
             <p class="text-sm sm:text-base text-[#231F20]/85">
-              Graduations, unit functions, backyard parties, and company lunches across Jefferson County. Estimate your headcount below and send us your event details.
+              Graduations, unit functions, backyard parties, and company lunches across Jefferson County. Estimate your headcount below — online booking requests are coming soon.
             </p>
 
             <!-- Live Estimator Box -->
@@ -314,48 +334,46 @@
             </div>
           </div>
 
-          <!-- Static-Friendly Catering Inquiry Form -->
+          <!-- Catering Inquiry Form (Coming Soon) -->
           <div class="lg:col-span-7">
             <form id="catering-form" class="nb-box-lg p-6 sm:p-8 space-y-4">
-              <h3 class="font-title text-2xl text-[#231F20]">REQUEST A DATE</h3>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-title text-2xl text-[#231F20]">REQUEST A DATE</h3>
+                <span class="nb-tag bg-[#E6C556] text-[#231F20]">Coming Soon</span>
+              </div>
               <p class="text-xs sm:text-sm text-[#231F20]/75">
-                Ready for GitHub Pages: submit to generate a formatted email draft or swap the form action to your Formspree endpoint.
+                Online booking requests are coming soon as we prepare for our 2027 launch. Have an early question? Reach us at <a href="mailto:nekinegrindz.admin@gmail.com" class="underline font-bold hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-name" class="block text-xs font-extrabold uppercase mb-1">Your Name</label>
-                  <input id="cat-name" type="text" required placeholder="Alex Rivera" class="nb-input" />
+                  <input id="cat-name" type="text" disabled placeholder="Alex Rivera" class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-email" class="block text-xs font-extrabold uppercase mb-1">Email Address</label>
-                  <input id="cat-email" type="email" required placeholder="you@example.com" class="nb-input" />
+                  <input id="cat-email" type="email" disabled placeholder="you@example.com" class="nb-input" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-date" class="block text-xs font-extrabold uppercase mb-1">Event Date</label>
-                  <input id="cat-date" type="date" required class="nb-input" />
+                  <input id="cat-date" type="date" disabled class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-location" class="block text-xs font-extrabold uppercase mb-1">Location / City</label>
-                  <input id="cat-location" type="text" required placeholder="Watertown, NY" class="nb-input" />
+                  <input id="cat-location" type="text" disabled placeholder="Watertown, NY" class="nb-input" />
                 </div>
               </div>
               <div>
                 <label for="cat-notes" class="block text-xs font-extrabold uppercase mb-1">Menu Requests or Notes</label>
-                <textarea id="cat-notes" rows="3" placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
+                <textarea id="cat-notes" rows="3" disabled placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
               </div>
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button type="submit" class="nb-btn nb-btn-red px-6 py-3 text-sm">
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                  <span>Prepare Catering Request</span>
-                </button>
-                <button id="btn-copy-inquiry" type="button" class="nb-btn nb-btn-cream px-4 py-3 text-sm">
-                  <i data-lucide="copy" class="w-4 h-4"></i>
-                  <span>Copy Summary</span>
+                <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon px-6 py-3 text-sm" title="Online catering requests coming soon">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  <span>Booking Coming Soon</span>
                 </button>
               </div>
-              <div id="catering-result" class="hidden border-2 border-[#231F20] bg-[#E6C556] p-4 text-sm font-bold space-y-2"></div>
             </form>
           </div>
         </div>
@@ -379,7 +397,7 @@
             <span class="nb-tag bg-[#E6C556] text-[#231F20]">Kiss-Cut Vinyl Drops</span>
             <h2 class="font-title text-3xl sm:text-5xl text-[#231F20]">STICKER PACKS &amp; MERCH</h2>
             <p class="text-sm sm:text-base text-[#231F20]/85">
-              Grab original NEKine Grindz die-cut stickers right at the trailer window. Weatherproof vinyl built for coolers, water bottles, and bumpers.
+              Original NEKine Grindz die-cut stickers made from weatherproof vinyl for coolers, water bottles, and bumpers. Online sticker drops are coming soon.
             </p>
             <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
           </div>
@@ -427,30 +445,6 @@
     </div>
   </footer>
 
-  <!-- Order Tray Modal -->
-  <div id="bag-modal" class="fixed inset-0 bg-[#231F20]/75 z-50 hidden items-center justify-center p-4">
-    <div class="nb-box-lg w-full max-w-md bg-[#F8F3E3] p-6 space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[#231F20] pb-3">
-        <h3 class="font-title text-2xl text-[#231F20]">YOUR SAMPLE TRAY</h3>
-        <button id="btn-close-bag" type="button" class="nb-btn nb-btn-cream p-1.5" aria-label="Close tray">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="bag-items" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
-      <div class="border-t-2 border-[#231F20] pt-3 flex items-center justify-between">
-        <span class="text-sm font-extrabold uppercase">Estimated Total</span>
-        <span id="bag-total" class="font-title text-2xl text-[#DD6F3E]">$0.00</span>
-      </div>
-      <div class="flex gap-2.5">
-        <button id="btn-clear-bag" type="button" class="nb-btn nb-btn-cream flex-1 py-2.5 text-xs sm:text-sm">Clear Tray</button>
-        <button id="btn-copy-bag" type="button" class="nb-btn nb-btn-red flex-1 py-2.5 text-xs sm:text-sm">Copy Order List</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 bg-[#231F20] text-[#FEF2D8] border-2 border-[#E6C556] text-xs font-bold px-4 py-2.5 opacity-0 pointer-events-none transition-opacity duration-200"></div>
-
   <script>
     (function () {
       const MENU_ITEMS = [
@@ -481,7 +475,6 @@
       let activeCategory = 'all';
       let activeSchedule = 'all';
       let activeTier = 'plate';
-      let tray = {};
 
       const TIER_RATES = {
         musubi: { name: 'Musubi & Snack Bar', rate: 12 },
@@ -489,20 +482,10 @@
         luau: { name: 'Full Island Spread (3 Entrees + Musubi)', rate: 24 }
       };
 
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.remove('opacity-0', 'pointer-events-none');
-        clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
-      }
-
       function renderMenu() {
         const grid = document.getElementById('menu-grid');
         const items = activeCategory === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
-        grid.innerHTML = items.map(item => {
-          const qty = tray[item.id] ? tray[item.id].qty : 0;
-          return `
+        grid.innerHTML = items.map(item => `
             <article class="nb-box p-6 flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -513,14 +496,13 @@
                 <p class="text-sm text-[#231F20]/85">${item.desc}</p>
               </div>
               <div class="flex items-center justify-between pt-2 border-t-2 border-[#231F20]/15">
-                <span class="text-xs font-extrabold uppercase text-[#231F20]/70">${qty > 0 ? qty + ' in tray' : 'Made to order'}</span>
-                <button type="button" data-add-item="${item.id}" class="nb-btn nb-btn-yellow px-3.5 py-1.5 text-xs">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add to Tray</span>
+                <span class="text-xs font-extrabold uppercase text-[#231F20]/70">Made to order</span>
+                <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon px-3.5 py-1.5 text-xs" title="Online ordering coming soon">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  <span>Coming Soon</span>
                 </button>
               </div>
-            </article>`;
-        }).join('');
+            </article>`).join('');
         lucide.createIcons();
       }
 
@@ -550,46 +532,12 @@
               </div>
               <p class="text-xs text-[#231F20]/80 mt-1">${item.desc}</p>
             </div>
-            <button type="button" data-add-merch="${item.id}" class="nb-btn nb-btn-yellow px-3 py-1.5 text-xs self-start">
-              Add to Tray
+            <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon px-3 py-1.5 text-xs self-start" title="Online merch drops coming soon">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span>Coming Soon</span>
             </button>
           </div>`).join('');
-      }
-
-      function updateTrayUI() {
-        const entries = Object.values(tray);
-        const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
-        const totalAmt = entries.reduce((sum, e) => sum + e.qty * e.price, 0);
-        document.getElementById('bag-count').textContent = totalQty;
-        document.getElementById('bag-total').textContent = '$' + totalAmt.toFixed(2);
-
-        const list = document.getElementById('bag-items');
-        if (entries.length === 0) {
-          list.innerHTML = '<p class="text-sm text-[#231F20]/70 py-4 text-center">Your sample tray is empty. Add menu items or stickers to build a list.</p>';
-        } else {
-          list.innerHTML = entries.map(e => `
-            <div class="flex items-center justify-between gap-2 border-2 border-[#231F20] bg-[#FEF2D8] px-3 py-2">
-              <div class="min-w-0">
-                <div class="text-sm font-bold truncate">${e.name}</div>
-                <div class="text-xs font-semibold text-[#DD6F3E]">$${e.price.toFixed(2)} each</div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-tray-dec="${e.id}" class="nb-btn nb-btn-cream w-7 h-7 text-xs">-</button>
-                <span class="w-6 text-center text-sm font-extrabold">${e.qty}</span>
-                <button type="button" data-tray-inc="${e.id}" class="nb-btn nb-btn-yellow w-7 h-7 text-xs">+</button>
-              </div>
-            </div>`).join('');
-        }
-      }
-
-      function addToTray(item) {
-        if (!tray[item.id]) {
-          tray[item.id] = { id: item.id, name: item.name, price: item.price, qty: 0 };
-        }
-        tray[item.id].qty += 1;
-        updateTrayUI();
-        renderMenu();
-        showToast('Added ' + item.name + ' to tray');
+        lucide.createIcons();
       }
 
       function updateCateringEstimate() {
@@ -597,42 +545,6 @@
         const tier = TIER_RATES[activeTier];
         document.getElementById('guest-count-label').textContent = guests + ' Guests';
         document.getElementById('catering-estimate').textContent = '$' + (guests * tier.rate).toLocaleString();
-      }
-
-      function buildInquiryText() {
-        const name = document.getElementById('cat-name').value.trim() || 'Not provided';
-        const email = document.getElementById('cat-email').value.trim() || 'Not provided';
-        const date = document.getElementById('cat-date').value || 'TBD';
-        const loc = document.getElementById('cat-location').value.trim() || 'Watertown, NY area';
-        const notes = document.getElementById('cat-notes').value.trim() || 'None';
-        const guests = document.getElementById('guest-slider').value;
-        const tier = TIER_RATES[activeTier];
-        const est = '$' + (Number(guests) * tier.rate).toLocaleString();
-        return `NEKine Grindz Catering Inquiry\nName: ${name}\nEmail: ${email}\nDate: ${date}\nLocation: ${loc}\nGuests: ${guests}\nPackage: ${tier.name} (Est. ${est})\nNotes: ${notes}`;
-      }
-
-      function copyToClipboard(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-        } else {
-          fallbackCopy(text, msg);
-        }
-      }
-
-      function fallbackCopy(text, msg) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(msg);
-        } catch (e) {
-          showToast('Copy failed - please copy manually');
-        }
-        document.body.removeChild(ta);
       }
 
       // Event Listeners
@@ -649,20 +561,6 @@
         activeCategory = btn.getAttribute('data-cat');
         document.querySelectorAll('.menu-filter').forEach(b => b.classList.toggle('nb-filter-active', b === btn));
         renderMenu();
-      });
-
-      document.getElementById('menu-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-add-item]');
-        if (!btn) return;
-        const item = MENU_ITEMS.find(i => i.id === btn.getAttribute('data-add-item'));
-        if (item) addToTray(item);
-      });
-
-      document.getElementById('merch-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-add-merch]');
-        if (!btn) return;
-        const item = MERCH_ITEMS.find(i => i.id === btn.getAttribute('data-add-merch'));
-        if (item) addToTray(item);
       });
 
       document.querySelectorAll('.sched-filter').forEach(btn => {
@@ -688,72 +586,12 @@
 
       document.getElementById('catering-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const summary = buildInquiryText();
-        const result = document.getElementById('catering-result');
-        const mailtoHref = 'mailto:nekinegrindz.admin@gmail.com?subject=' + encodeURIComponent('NEKine Grindz Catering Inquiry') + '&body=' + encodeURIComponent(summary);
-        result.innerHTML = `
-          <p>Inquiry ready! Review your details or open your email app to send:</p>
-          <a href="${mailtoHref}" class="nb-btn nb-btn-red px-4 py-2 text-xs">Open in Email App</a>`;
-        result.classList.remove('hidden');
-        showToast('Catering request prepared');
-      });
-
-      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
-        copyToClipboard(buildInquiryText(), 'Copied catering summary');
-      });
-
-      // Tray Modal
-      const bagModal = document.getElementById('bag-modal');
-      document.getElementById('btn-open-bag').addEventListener('click', () => {
-        bagModal.classList.remove('hidden');
-        bagModal.classList.add('flex');
-      });
-      document.getElementById('btn-close-bag').addEventListener('click', () => {
-        bagModal.classList.add('hidden');
-        bagModal.classList.remove('flex');
-      });
-      document.getElementById('bag-items').addEventListener('click', (e) => {
-        const inc = e.target.closest('button[data-tray-inc]');
-        const dec = e.target.closest('button[data-tray-dec]');
-        if (inc) {
-          const id = inc.getAttribute('data-tray-inc');
-          if (tray[id]) tray[id].qty += 1;
-          updateTrayUI();
-          renderMenu();
-        } else if (dec) {
-          const id = dec.getAttribute('data-tray-dec');
-          if (tray[id]) {
-            tray[id].qty -= 1;
-            if (tray[id].qty <= 0) delete tray[id];
-          }
-          updateTrayUI();
-          renderMenu();
-        }
-      });
-      document.getElementById('btn-clear-bag').addEventListener('click', () => {
-        tray = {};
-        updateTrayUI();
-        renderMenu();
-        showToast('Tray cleared');
-      });
-      document.getElementById('btn-copy-bag').addEventListener('click', () => {
-        const entries = Object.values(tray);
-        if (entries.length === 0) {
-          showToast('Add items to your tray first');
-          return;
-        }
-        const total = entries.reduce((sum, e) => sum + e.qty * e.price, 0);
-        const text = 'NEKine Grindz Sample Tray:\n' +
-          entries.map(e => `- ${e.qty}x ${e.name} ($${(e.qty * e.price).toFixed(2)})`).join('\n') +
-          `\nEstimated Total: $${total.toFixed(2)}`;
-        copyToClipboard(text, 'Copied tray list');
       });
 
       // Init
       renderMenu();
       renderSchedule();
       renderMerch();
-      updateTrayUI();
       updateCateringEstimate();
       lucide.createIcons();
     })();
