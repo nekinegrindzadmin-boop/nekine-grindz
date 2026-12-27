@@ -80,6 +80,11 @@ body {
   transform: none;
   box-shadow: 2px 2px 0px rgba(35, 31, 32, 0.45);
 }
+.nb-btn:disabled:not(.nb-btn-soon) {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
 .nb-tag {
   display: inline-block;
   border: 2px solid var(--brand-black);
@@ -120,4 +125,12 @@ body {
 }
 .mobile-link-active {
   color: var(--spam-red);
+}
+.nb-status-success {
+  background-color: var(--egg-yellow);
+  color: var(--brand-black);
+}
+.nb-status-error {
+  background-color: var(--spam-red);
+  color: var(--logo-cream);
 }

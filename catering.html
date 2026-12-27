@@ -41,10 +41,10 @@
           <span class="sm:hidden">Coming Soon</span>
           <span class="hidden sm:inline">Order Coming Soon</span>
         </button>
-        <button type="button" disabled aria-disabled="true" class="hidden xl:inline-flex nb-btn nb-btn-soon whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm" title="Trailer booking coming soon">
-          <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
-          <span>Booking Coming Soon</span>
-        </button>
+        <a href="#catering-form" class="hidden xl:inline-flex nb-btn nb-btn-red whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
+          <span>Book Trailer</span>
+        </a>
         <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden nb-btn nb-btn-cream p-2 shrink-0" aria-label="Toggle navigation">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
@@ -72,7 +72,7 @@
             <span class="nb-tag bg-[#DD6F3E] text-[#FEF2D8]">Private Events</span>
             <h1 class="font-title text-4xl sm:text-5xl text-[#231F20]">CATERING &amp; TRAILER BOOKING</h1>
             <p class="text-sm sm:text-base text-[#231F20]/85">
-              Graduations, unit functions, backyard parties, and company lunches across Jefferson County. Estimate your headcount below — online booking requests are coming soon.
+              Graduations, unit functions, backyard parties, and company lunches across Jefferson County. Estimate your headcount below and send us your event details.
             </p>
 
             <!-- Live Estimator Box -->
@@ -108,44 +108,55 @@
             </div>
           </div>
 
-          <!-- Catering Inquiry Form (Coming Soon) -->
+          <!-- Catering Inquiry Form -->
           <div class="lg:col-span-7">
-            <form id="catering-form" class="nb-box-lg p-6 sm:p-8 space-y-4">
+            <form id="catering-form" action="https://formspree.io/f/mdezlywq" method="POST" class="nb-box-lg p-6 sm:p-8 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="font-title text-2xl text-[#231F20]">REQUEST A DATE</h2>
-                <span class="nb-tag bg-[#E6C556] text-[#231F20]">Coming Soon</span>
+                <span class="nb-tag bg-[#E6C556] text-[#231F20]">Now Booking</span>
               </div>
               <p class="text-xs sm:text-sm text-[#231F20]/75">
-                Online booking requests are coming soon as we prepare for our 2027 launch. Have an early question? Reach us at <a href="mailto:nekinegrindz.admin@gmail.com" class="underline font-bold hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>.
+                Send your event details below and your selected estimate will be included automatically. Prefer email? Reach us at <a href="mailto:nekinegrindz.admin@gmail.com" class="underline font-bold hover:text-[#DD6F3E]">nekinegrindz.admin@gmail.com</a>.
               </p>
+
+              <!-- Formspree metadata & estimator values -->
+              <input id="cat-subject" type="hidden" name="_subject" value="New NEKine Grindz Catering Request" />
+              <input id="cat-guests-hidden" type="hidden" name="guest_count" value="50 Guests" />
+              <input id="cat-tier-hidden" type="hidden" name="catering_tier" value="Classic Plate Lunch (2 Entrees) ($18 / guest)" />
+              <input id="cat-estimate-hidden" type="hidden" name="estimated_total" value="$900" />
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-name" class="block text-xs font-extrabold uppercase mb-1">Your Name</label>
-                  <input id="cat-name" type="text" disabled placeholder="Alex Rivera" class="nb-input" />
+                  <input id="cat-name" name="name" type="text" required autocomplete="name" placeholder="Alex Rivera" class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-email" class="block text-xs font-extrabold uppercase mb-1">Email Address</label>
-                  <input id="cat-email" type="email" disabled placeholder="you@example.com" class="nb-input" />
+                  <input id="cat-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="nb-input" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cat-date" class="block text-xs font-extrabold uppercase mb-1">Event Date</label>
-                  <input id="cat-date" type="date" disabled class="nb-input" />
+                  <input id="cat-date" name="event_date" type="date" required class="nb-input" />
                 </div>
                 <div>
                   <label for="cat-location" class="block text-xs font-extrabold uppercase mb-1">Location / City</label>
-                  <input id="cat-location" type="text" disabled placeholder="Watertown, NY" class="nb-input" />
+                  <input id="cat-location" name="location" type="text" required placeholder="Watertown, NY" class="nb-input" />
                 </div>
               </div>
               <div>
                 <label for="cat-notes" class="block text-xs font-extrabold uppercase mb-1">Menu Requests or Notes</label>
-                <textarea id="cat-notes" rows="3" disabled placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
+                <textarea id="cat-notes" name="notes" rows="3" placeholder="Tell us about your event, preferred meats, or dietary needs..." class="nb-input"></textarea>
               </div>
+
+              <div id="catering-status" role="status" aria-live="polite" class="hidden nb-box p-4 text-sm font-bold"></div>
+
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button type="button" disabled aria-disabled="true" class="nb-btn nb-btn-soon px-6 py-3 text-sm" title="Online catering requests coming soon">
-                  <i data-lucide="clock" class="w-4 h-4"></i>
-                  <span>Booking Coming Soon</span>
+                <button id="btn-submit-catering" type="submit" class="nb-btn nb-btn-red px-6 py-3 text-sm">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span id="btn-submit-catering-label">Send Catering Request</span>
                 </button>
               </div>
             </form>
