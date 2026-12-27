@@ -95,13 +95,25 @@ body {
   padding: 2px 10px;
 }
 .nb-input {
+  display: block;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   background-color: var(--cream-bg);
   border: 2px solid var(--brand-black);
-  padding: 10px 14px;
+  border-radius: 0;
+  padding: 12px 14px;
   font-family: 'Noto Sans', sans-serif;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.4;
   color: var(--brand-black);
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="date"].nb-input {
+  min-height: 48px;
+  text-align: left;
+  overflow: hidden;
 }
 .nb-input:focus {
   outline: none;
