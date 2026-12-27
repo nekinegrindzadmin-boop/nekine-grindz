@@ -118,15 +118,25 @@
   const guestSlider = document.getElementById('guest-slider');
   const guestCountLabel = document.getElementById('guest-count-label');
   const cateringEstimate = document.getElementById('catering-estimate');
-  if (guestSlider && guestCountLabel && cateringEstimate) {
-    let activeTier = 'plate';
-    function updateCateringEstimate() {
-      const guests = Number(guestSlider.value);
-      const tier = TIER_RATES[activeTier];
-      guestCountLabel.textContent = guests + ' Guests';
-      cateringEstimate.textContent = '$' + (guests * tier.rate).toLocaleString();
-    }
+  const hiddenGuests = document.getElementById('cat-guests-hidden');
+  const hiddenTier = document.getElementById('cat-tier-hidden');
+  const hiddenEstimate = document.getElementById('cat-estimate-hidden');
+  const hiddenSubject = document.getElementById('cat-subject');
+  let activeTier = 'plate';
 
+  function updateCateringEstimate() {
+    if (!guestSlider || !guestCountLabel || !cateringEstimate) return;
+    const guests = Number(guestSlider.value);
+    const tier = TIER_RATES[activeTier];
+    const estimateText = '$' + (guests * tier.rate).toLocaleString();
+    guestCountLabel.textContent = guests + ' Guests';
+    cateringEstimate.textContent = estimateText;
+    if (hiddenGuests) hiddenGuests.value = guests + ' Guests';
+    if (hiddenTier) hiddenTier.value = tier.name + ' ($' + tier.rate + ' / guest)';
+    if (hiddenEstimate) hiddenEstimate.value = estimateText;
+  }
+
+  if (guestSlider && guestCountLabel && cateringEstimate) {
     guestSlider.addEventListener('input', updateCateringEstimate);
     document.querySelectorAll('.tier-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -143,9 +153,62 @@
   }
 
   const cateringForm = document.getElementById('catering-form');
+  const cateringStatus = document.getElementById('catering-status');
+  const submitCateringBtn = document.getElementById('btn-submit-catering');
+  const submitCateringLabel = document.getElementById('btn-submit-catering-label');
+
+  function showCateringStatus(message, isError) {
+    if (!cateringStatus) return;
+    cateringStatus.textContent = message;
+    cateringStatus.classList.remove('hidden', 'nb-status-success', 'nb-status-error');
+    cateringStatus.classList.add(isError ? 'nb-status-error' : 'nb-status-success');
+  }
+
   if (cateringForm) {
-    cateringForm.addEventListener('submit', (e) => {
+    cateringForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      updateCateringEstimate();
+
+      const nameInput = document.getElementById('cat-name');
+      const dateInput = document.getElementById('cat-date');
+      if (hiddenSubject) {
+        const senderName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'New Inquiry';
+        const eventDate = dateInput && dateInput.value ? ' - ' + dateInput.value : '';
+        hiddenSubject.value = 'NEKine Grindz Catering Request: ' + senderName + eventDate;
+      }
+
+      if (submitCateringBtn) submitCateringBtn.disabled = true;
+      if (submitCateringLabel) submitCateringLabel.textContent = 'Sending Request...';
+
+      try {
+        const response = await fetch(cateringForm.action, {
+          method: 'POST',
+          body: new FormData(cateringForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (response.ok) {
+          showCateringStatus('Mahalo! Your catering request has been sent. We will follow up by email soon.', false);
+          cateringForm.reset();
+          updateCateringEstimate();
+        } else {
+          let errorText = 'Could not send your request right now. Please try again or email nekinegrindz.admin@gmail.com directly.';
+          try {
+            const data = await response.json();
+            if (data && Array.isArray(data.errors) && data.errors.length > 0) {
+              errorText = data.errors.map(err => err.message).join(' ');
+            }
+          } catch (_) {
+            // Ignore non-JSON error responses
+          }
+          showCateringStatus(errorText, true);
+        }
+      } catch (_) {
+        showCateringStatus('Network error while sending. Please check your connection or email nekinegrindz.admin@gmail.com directly.', true);
+      } finally {
+        if (submitCateringBtn) submitCateringBtn.disabled = false;
+        if (submitCateringLabel) submitCateringLabel.textContent = 'Send Catering Request';
+      }
     });
   }
 
