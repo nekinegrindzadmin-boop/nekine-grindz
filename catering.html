@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -136,15 +136,13 @@
                   <input id="cat-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="nb-input" />
                 </div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="min-w-0">
-                  <label for="cat-date" class="block text-xs font-extrabold uppercase mb-1.5">Event Date</label>
-                  <input id="cat-date" name="event_date" type="date" required class="nb-input" />
-                </div>
-                <div class="min-w-0">
-                  <label for="cat-location" class="block text-xs font-extrabold uppercase mb-1.5">Location / City</label>
-                  <input id="cat-location" name="location" type="text" required placeholder="Watertown, NY" class="nb-input" />
-                </div>
+              <div class="min-w-0">
+                <label for="cat-date" class="block text-xs font-extrabold uppercase mb-1.5">Event Date</label>
+                <input id="cat-date" name="event_date" type="date" required class="nb-input" />
+              </div>
+              <div class="min-w-0">
+                <label for="cat-location" class="block text-xs font-extrabold uppercase mb-1.5">Location / City</label>
+                <input id="cat-location" name="location" type="text" required placeholder="Watertown, NY" class="nb-input" />
               </div>
               <div class="min-w-0">
                 <label for="cat-notes" class="block text-xs font-extrabold uppercase mb-1.5">Menu Requests or Notes</label>
